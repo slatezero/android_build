@@ -959,6 +959,12 @@ define build-boottarball-target
     $(hide) mkdir -p $(PRODUCT_OUT)/boot
     $(hide) cp -f $(INTERNAL_BOOTIMAGE_FILES) $(PRODUCT_OUT)/boot/.
     $(hide) echo $(BOARD_KERNEL_CMDLINE) > $(PRODUCT_OUT)/boot/cmdline
+    $(hide) cp -f $(PRODUCT_OUT)/boot/cmdline $(PRODUCT_OUT)/boot/cmdline.txt
+    $(if $(filter true,$(BOARD_KERNEL_DTBS)),\
+        $(hide) cp -f $(KERNEL_OUT)/arch/$(TARGET_ARCH)/boot/dts/$(BOARD_KERNEL_DTB) $(PRODUCT_OUT)/boot/ ;\
+        mkdir -p $(PRODUCT_OUT)/boot/overlays ;\
+        cp -f $(KERNEL_OUT)/arch/$(TARGET_ARCH)/boot/dts/overlays/*.dtbo $(PRODUCT_OUT)/boot/overlays/)
+    $(if $(wildcard $(TARGET_DEVICE_DIR)/boot),$(hide) cp -f $(TARGET_DEVICE_DIR)/boot/* $(PRODUCT_OUT)/boot/)
     $(hide) $(MKTARBALL) $(FS_GET_STATS) \
                  $(PRODUCT_OUT) boot $(PRIVATE_BOOT_TAR) \
                  $(INSTALLED_BOOTTARBALL_TARGET)
