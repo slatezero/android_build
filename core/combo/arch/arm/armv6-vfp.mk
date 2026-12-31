@@ -1,7 +1,9 @@
 # Configuration for Linux on ARM.
 # Generating binaries for the ARMv6-VFP architecture and higher
 #
-ARCH_ARM_HAVE_THUMB_SUPPORT     := true
+
+# arm1176jzf-s has thumb-1 only which cannot encode mrc
+ARCH_ARM_HAVE_THUMB_SUPPORT     := false
 ARCH_ARM_HAVE_FAST_INTERWORKING := true
 ARCH_ARM_HAVE_64BIT_DATA        := true
 ARCH_ARM_HAVE_HALFWORD_MULTIPLY := true
